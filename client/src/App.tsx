@@ -1,28 +1,20 @@
-import { useEffect, useState } from "react";
-import './App.css'
+import { Route, Routes } from "react-router-dom";
+import Login from "./components/auth/Login";
+import Register from "./components/auth/Register";
+import Home from "./components/pages/Home";
 
 function App() {
-    const [data, setData] = useState([]);
-
-  useEffect(() => {
-    fetch("http://localhost:5000/users")
-      .then(res => res.json())
-      .then(data => setData(data));
-  }, []);
 
   return (
-    <>
-      <h1>User List</h1>
-
-      {data.map((user: { id: number; name: string; phone: string; email: string; }) => (
-        <div key={user.id}>
-          <p>Name: {user.name}</p>
-          <p>Phone: {user.phone}</p>
-          <p>Email: {user.email}</p>
-        </div>
-      ))}
-    </>
-  )
+    <div className="App">
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/home" element={<Home />} />
+      </Routes>
+    </div>
+  );
 }
 
 export default App;

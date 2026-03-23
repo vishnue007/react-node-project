@@ -1,23 +1,38 @@
-const express = require("express");
-const cors = require("cors");
+import express from "express";
+import cors from "cors";
+import connectDB from "./db.js";
+import User from "./models/User.js";
 
 const app = express();
 
 app.use(cors());
+app.use(express.json());
 
-const users = [
-  { id: 1, name: "John", phone: "9876543210", email: "john@gmail.com" },
-  { id: 2, name: "Mary", phone: "9876543211", email: "mary@gmail.com" },
-  { id: 3, name: "David", phone: "9876543212", email: "david@gmail.com" },
-  { id: 4, name: "Sara", phone: "9876543213", email: "sara@gmail.com" }
-];
+connectDB();
 
 app.get("/", (req, res) => {
   res.send("Backend API working");
 });
 
-app.get("/users", (req, res) => {
-  res.json(users);
+// GET users from MongoDB
+app.get("/users", async (req, res) => {
+  try {
+    const users = await User.find();
+    res.json(users);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Save user to MongoDB
+app.post("/users", async (req, res) => {
+  try {
+    const user = new User(req.body);
+    await user.save();
+    res.json(user);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 });
 
 app.listen(5000, () => {
